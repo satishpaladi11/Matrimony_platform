@@ -1,0 +1,87 @@
+# ==========================================
+# Python
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environment
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Environment Variables
+.env
+
+# ==========================================
+# Database
+# ==========================================
+*.db
+*.sqlite
+*.sqlite3
+
+# Alembic
+alembic.ini
+
+# ==========================================
+# Storage
+# ==========================================
+storage/raw/
+storage/processed/
+storage/temp/
+storage/exports/
+storage/logs/
+
+# Keep folder structure
+!storage/raw/.gitkeep
+!storage/processed/.gitkeep
+!storage/temp/.gitkeep
+!storage/exports/.gitkeep
+!storage/logs/.gitkeep
+
+# ==========================================
+# OCR
+# ==========================================
+*.json
+
+# ==========================================
+# Images
+# ==========================================
+*.jpg
+*.jpeg
+*.png
+*.bmp
+*.webp
+
+# ==========================================
+# Face Embeddings
+# ==========================================
+*.npy
+
+# ==========================================
+# Logs
+# ==========================================
+*.log
+
+# ==========================================
+# Testing
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# OS Files
+# ==========================================
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Telethon Session
+# ==========================================
+*.session
+*.session-journal
