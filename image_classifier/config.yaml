@@ -1,0 +1,19 @@
+dataset:
+  train_dir: dataset/train
+  validation_dir: dataset/validation
+  test_dir: dataset/test
+
+training:
+  epochs: 25
+  batch_size: 32
+  learning_rate: 0.0003
+  image_size: 224
+  num_workers: 4
+
+model:
+  name: mobilenetv3_small
+  pretrained: true
+
+paths:
+  weights: weights
+  outputs: outputs

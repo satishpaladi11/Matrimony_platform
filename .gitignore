@@ -85,3 +85,11 @@ Thumbs.db
 # ==========================================
 *.session
 *.session-journal
+
+# Output
+image_classifier/output/
+
+# Training checkpoints
+image_classifier/weights/*.pth
+image_classifier/weights/*.pt
+image_classifier/weights/*.onnx

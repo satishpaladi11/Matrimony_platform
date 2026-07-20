@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     telegram_api_id: int = Field(alias="TELEGRAM_API_ID")
     telegram_api_hash: str = Field(alias="TELEGRAM_API_HASH")
     telegram_phone_number: str = Field(alias="TELEGRAM_PHONE_NUMBER")
+    telegram_chat_id: int = Field(alias="TELEGRAM_CHAT_ID")
 
     # ==========================================================
     # Storage

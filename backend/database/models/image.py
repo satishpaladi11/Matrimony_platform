@@ -1,20 +1,15 @@
-from sqlalchemy import Boolean, ForeignKey, String
+from sqlalchemy import Boolean, ForeignKey, String, Enum
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from backend.database.base import Base
 from .mixins import UUIDMixin, TimestampMixin
-
+from backend.core.enums import ImageProcessingStatus, ImageType
 
 class Image(Base, UUIDMixin, TimestampMixin):
     __tablename__ = "images"
 
     telegram_message_id: Mapped[str] = mapped_column(
         ForeignKey("telegram_messages.id"),
-        nullable=False,
-    )
-
-    classification: Mapped[str] = mapped_column(
-        String(30),
         nullable=False,
     )
 
@@ -42,16 +37,6 @@ class Image(Base, UUIDMixin, TimestampMixin):
         String(128),
     )
 
-    ocr_completed: Mapped[bool] = mapped_column(
-        Boolean,
-        default=False,
-    )
-
-    duplicate_checked: Mapped[bool] = mapped_column(
-        Boolean,
-        default=False,
-    )
-
     telegram_message = relationship(
         "TelegramMessage",
         back_populates="images",
@@ -67,4 +52,26 @@ class Image(Base, UUIDMixin, TimestampMixin):
         "Marriage",
         back_populates="image",
         uselist=False,
+    )
+    
+    ocr_completed: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+    )
+
+    duplicate_checked: Mapped[bool] = mapped_column(
+        Boolean,
+        default=False,
+    )
+    
+    processing_status: Mapped[ImageProcessingStatus] = mapped_column(
+        Enum(ImageProcessingStatus),
+        default=ImageProcessingStatus.PENDING,
+        nullable=False,
+    )
+
+    image_type: Mapped[ImageType] = mapped_column(
+        Enum(ImageType),
+        default=ImageType.UNKNOWN,
+        nullable=False,
     )

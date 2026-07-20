@@ -15,3 +15,23 @@ class ProfileStatus(str, Enum):
     DUPLICATE = "DUPLICATE"
     ARCHIVED = "ARCHIVED"
     REMOVED = "REMOVED"
+
+class ImageProcessingStatus(str, Enum):
+    PENDING = "PENDING"
+    ANALYZED = "ANALYZED"
+    OCR_DONE = "OCR_DONE"
+    COMPLETED = "COMPLETED"
+    FAILED = "FAILED"
+
+
+class ImageType(str, Enum):
+    UNKNOWN = "UNKNOWN"
+    DOCUMENT = "DOCUMENT"
+    PHOTOGRAPH = "PHOTOGRAPH"
+
+
+class DocumentType(str, Enum):
+    UNKNOWN = "UNKNOWN"
+    PROFILE = "PROFILE"
+    ADVERTISEMENT = "ADVERTISEMENT"
+    WEDDING_CARD = "WEDDING_CARD"
